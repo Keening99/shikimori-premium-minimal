@@ -1,0 +1,509 @@
+/*
+ * PREMIUM MINIMAL — Shikimori / v1.0
+ * Установка: Настройки → Внешний вид сайта → CSS.
+ * Скопируйте весь файл. Старые стили предварительно сохраните отдельно.
+ * Без обоев, градиентов, внешних шрифтов и импортов.
+ * Палитра и округления настраиваются в первом блоке.
+ */
+
+@media all {
+  html, html[data-color-mode] {
+    color-scheme: dark;
+    --pm-bg: #101216;
+    --pm-panel: #191c22;
+    --pm-raised: #20242c;
+    --pm-hover: #252b36;
+    --pm-border: #303641;
+    --pm-text: #e5e7eb;
+    --pm-muted: #a7afbd;
+    --pm-accent: #7798da;
+    --pm-link: #9ab6ee;
+    --pm-link-hover: #c1d3fa;
+    --pm-accent-bg: #25334a;
+    --pm-green: #96c6a7;
+    --pm-red: #e4a0a6;
+    --pm-amber: #dfbd84;
+    --pm-radius: 10px;
+    --pm-small: 6px;
+    --pm-shadow: 0 4px 16px rgba(0, 0, 0, .18);
+    --pm-ease: 160ms ease;
+    --pm-font: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, Arial, sans-serif;
+    --icon-color: var(--pm-muted) !important;
+    --link-color: var(--pm-link) !important;
+    --link-hover-color: var(--pm-link-hover) !important;
+    --link-active-color: var(--pm-accent) !important;
+    --headline-background-color: var(--pm-panel) !important;
+    --headline-border-color: var(--pm-border) !important;
+    --headline-color: var(--pm-text) !important;
+    --font-main: var(--pm-font) !important;
+    --font-alt: var(--pm-font) !important;
+    --font-size-base-desktop: 14px;
+    --font-size-base-mobile: 14px;
+  }
+
+  /* 01. Основа и типографика */
+  body {
+    background: var(--pm-bg) !important;
+    color: var(--pm-text) !important;
+    font-family: var(--pm-font) !important;
+    accent-color: var(--pm-accent);
+  }
+  .l-page {
+    background: var(--pm-bg) !important;
+    color: var(--pm-text) !important;
+    box-shadow: none !important;
+  }
+  .l-footer, .l-footer a, .l-footer .copyright,
+  .b-breadcrumbs, .b-breadcrumbs a, .b-breadcrumbs span,
+  .b-feedback {
+    color: var(--pm-muted) !important;
+  }
+  a, .b-link, .bubbled, .link { color: var(--pm-link); }
+  a:hover, .b-link:hover, .link:hover { color: var(--pm-link-hover); }
+  a:active, .b-link:active { color: var(--pm-accent); }
+  a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
+    outline: 2px solid var(--pm-link) !important;
+    outline-offset: 2px;
+  }
+  h1, h2, h3, h4, header.head h1, header.head h2 {
+    color: var(--pm-text) !important;
+    letter-spacing: -.025em;
+  }
+  header.head h1 { font-weight: 650; }
+  header.head .notice, header.head .misc, header.head .notice a,
+  .b-db_entry .line .key, .b-db_entry .line .value .sub,
+  .b-db_entry-note .name .b-user16, .b-anime_status_tag-other,
+  .b-catalog_entry .misc, .b-catalog_entry .misc span,
+  .b-topic .created_at, .b-comment .created_at,
+  .b-topic .author-details, .b-comment .author-details,
+  .b-user16 .sub, .b-options-floated, .b-options-floated .selected,
+  .b-bracket-details, .b-nothing_here, .b-separator {
+    color: var(--pm-muted) !important;
+  }
+  hr { border-color: var(--pm-border) !important; }
+
+  /* 02. Заголовки разделов */
+  .headline, .midheadline, .subheadline {
+    background: var(--pm-panel) !important;
+    color: var(--pm-text) !important;
+    border-color: var(--pm-border) !important;
+    border-radius: var(--pm-small);
+    font-weight: 620;
+    text-transform: none !important;
+    letter-spacing: .01em;
+  }
+  .headline > a, .midheadline > a, .subheadline > a {
+    color: var(--pm-text) !important;
+  }
+  .headline > a:hover, .midheadline > a:hover, .subheadline > a:hover {
+    color: var(--pm-link-hover) !important;
+  }
+
+  /* 03. Верхнее меню и поиск */
+  .l-top_menu-v2 {
+    background: var(--pm-panel) !important;
+    color: var(--pm-text) !important;
+    box-shadow: 0 1px 0 var(--pm-border);
+  }
+  .l-top_menu-v2 .menu-dropdown > span,
+  .l-top_menu-v2 .menu-icon {
+    background-color: transparent !important;
+    color: var(--pm-text) !important;
+    transition: background-color var(--pm-ease), color var(--pm-ease);
+  }
+  .l-top_menu-v2 .menu-dropdown > span a { color: var(--pm-text) !important; }
+  .l-top_menu-v2 .menu-dropdown.active > span,
+  .l-top_menu-v2 .menu-dropdown > span:focus,
+  .l-top_menu-v2 .menu-dropdown > span a:hover,
+  .l-top_menu-v2 .menu-icon:hover,
+  .l-top_menu-v2 .menu-icon.active,
+  .l-top_menu-v2 .menu-icon:focus {
+    background-color: var(--pm-hover) !important;
+    color: var(--pm-link-hover) !important;
+  }
+  .l-top_menu-v2 .submenu,
+  .l-top_menu-v2 .global-search .search-results,
+  .b-shiki_editor .dropdown,
+  .b-add_to_list .expanded-options {
+    background: var(--pm-raised) !important;
+    color: var(--pm-text) !important;
+    border-color: var(--pm-border) !important;
+    border-radius: var(--pm-small);
+    box-shadow: var(--pm-shadow);
+  }
+  .l-top_menu-v2 .submenu > a,
+  .l-top_menu-v2 .global-search .search-results .search-mode {
+    color: var(--pm-text) !important;
+    border-color: var(--pm-border) !important;
+  }
+  .l-top_menu-v2 .submenu > a:hover,
+  .l-top_menu-v2 .submenu > a.active,
+  .l-top_menu-v2 .global-search .search-results .entry:hover {
+    background: var(--pm-hover) !important;
+    color: var(--pm-link-hover) !important;
+  }
+  .l-top_menu-v2 .global-search input {
+    background: var(--pm-bg) !important;
+    color: var(--pm-text) !important;
+    border-color: var(--pm-border) !important;
+    border-radius: var(--pm-small);
+  }
+  .l-top_menu-v2 .global-search .clear,
+  .l-top_menu-v2 .global-search .search-marker,
+  .l-top_menu-v2 .global-search .hotkey-marker {
+    color: var(--pm-muted) !important;
+    border-color: var(--pm-border) !important;
+  }
+  .l-top_menu-v2 .menu-icon[data-count]::after {
+    background: var(--pm-accent) !important;
+    color: var(--pm-bg) !important;
+    border-color: var(--pm-panel) !important;
+  }
+
+  /* 04. Каталог: сохраняем сетку и размеры постеров сайта */
+  .b-catalog_entry .cover .image-cutter,
+  .b-catalog_entry .cover img,
+  .b-db_entry .c-poster img,
+  .b-db_entry-poster img,
+  .b-user.avatar img,
+  .b-club .logo img,
+  .b-collection .poster img {
+    border-radius: var(--pm-radius);
+  }
+  .b-catalog_entry .cover .image-cutter {
+    background-color: var(--pm-panel);
+  }
+  .b-catalog_entry .cover img {
+    box-shadow: 0 2px 7px rgba(0,0,0,.23);
+    transition: filter var(--pm-ease), box-shadow var(--pm-ease);
+  }
+  .b-catalog_entry .cover .title,
+  .b-catalog_entry .cover .title span {
+    color: var(--pm-text) !important;
+    font-weight: 600;
+  }
+  .b-catalog_entry .cover:hover .title,
+  .b-catalog_entry .cover:hover .title span {
+    color: var(--pm-link-hover) !important;
+  }
+  .b-catalog_entry .cover:hover img {
+    filter: brightness(1.06);
+    box-shadow: 0 3px 12px rgba(0,0,0,.32);
+  }
+  .b-catalog_entry .cover .misc { color: var(--pm-muted) !important; }
+  .b-catalog_entry .cover .image-decor::before,
+  .b-catalog_entry .cover .image-decor::after { border-radius: var(--pm-radius); }
+  .b-tag, .b-anime_status_tag, .b-tooltipped:not(a) {
+    border-color: var(--pm-border) !important;
+  }
+  .b-tag {
+    background: var(--pm-raised) !important;
+    color: var(--pm-muted) !important;
+    border-radius: var(--pm-small);
+  }
+  .b-tag:hover { color: var(--pm-link-hover) !important; }
+
+  /* 05. Фильтры, поля, кнопки */
+  input:not([type]), input[type="text"], input[type="search"],
+  input[type="email"], input[type="password"], input[type="number"],
+  input[type="url"], input[type="date"], textarea, select,
+  .b-input input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+  .b-input textarea, .b-input select {
+    background-color: var(--pm-panel) !important;
+    color: var(--pm-text) !important;
+    border-color: var(--pm-border) !important;
+    border-radius: var(--pm-small);
+    font-family: var(--pm-font);
+  }
+  input::placeholder, textarea::placeholder {
+    color: var(--pm-muted) !important;
+    opacity: 1;
+  }
+  input:focus-visible, select:focus-visible, textarea:focus-visible {
+    border-color: var(--pm-accent) !important;
+    outline: 2px solid var(--pm-accent) !important;
+    outline-offset: 1px;
+  }
+  .b-button, .b-form input[type="submit"], input[type="submit"],
+  button[type="submit"], .b-pagination a, .b-pagination .link {
+    background: var(--pm-raised) !important;
+    border-color: var(--pm-border) !important;
+    color: var(--pm-text) !important;
+    border-radius: var(--pm-small);
+    box-shadow: none !important;
+    transition: background-color var(--pm-ease), color var(--pm-ease),
+      border-color var(--pm-ease);
+  }
+  .b-button:hover, .b-form input[type="submit"]:hover,
+  input[type="submit"]:hover, button[type="submit"]:hover,
+  .b-pagination a:hover, .b-pagination .link:hover {
+    background: var(--pm-hover) !important;
+    border-color: var(--pm-accent) !important;
+    color: var(--pm-link-hover) !important;
+  }
+  .b-button.blue, .b-button.primary,
+  .b-form input[type="submit"], button[type="submit"],
+  .b-pagination .current {
+    background: var(--pm-accent-bg) !important;
+    border-color: var(--pm-accent) !important;
+    color: var(--pm-link-hover) !important;
+  }
+  .b-button.disabled, .b-button:disabled, input:disabled, button:disabled {
+    opacity: .55;
+    cursor: not-allowed;
+  }
+  .b-menu-line .b-link, .b-options-floated .link,
+  .b-menu-line .b-menu-line-element, .b-menu-line .b-menu-line-element a,
+  .b-menu-line .b-menu-line-element .name {
+    color: var(--pm-muted) !important;
+  }
+  .b-menu-line .b-link:hover, .b-options-floated .link:hover,
+  .b-menu-line .b-menu-line-element a:hover,
+  .b-menu-line .b-menu-line-element.active,
+  .b-menu-line .b-menu-line-element.active a,
+  .b-options-floated .selected {
+    color: var(--pm-link-hover) !important;
+  }
+  .b-menu-line .b-menu-line-element.active {
+    background: var(--pm-accent-bg) !important;
+    border-radius: var(--pm-small);
+  }
+  .b-menu-line .b-menu-line-element .count { color: var(--pm-muted) !important; }
+  .b-input label, .b-form label, .b-input .hint { color: var(--pm-muted) !important; }
+
+  /* 06. Профиль: без замены аватаров и достижений */
+  .p-profiles .profile-head .avatar img {
+    border-radius: var(--pm-radius);
+    box-shadow: var(--pm-shadow);
+  }
+  .p-profiles .profile-head .c-brief header h1 {
+    color: var(--pm-text) !important;
+    font-weight: 650;
+  }
+  .p-profiles .profile-head .c-brief header .notice,
+  .p-profiles .profile-head .c-info .c-additionals,
+  .p-profiles .profile-head .c-history .entry .misc,
+  .p-profiles .profile-head .c-history .entry .misc.date,
+  .p-profiles-show .lifetime .times .time,
+  .p-profiles-show .profile-content .activity .title,
+  .p-profiles-show .achievements .header .title,
+  .bar.vertical .line .x_label {
+    color: var(--pm-muted) !important;
+  }
+  .p-profiles .profile-head .c-history .entry,
+  .p-profiles .profile-head .c-additionals {
+    border-color: var(--pm-border) !important;
+  }
+  .p-profiles .profile-head .c-history .entry:hover {
+    background: var(--pm-panel);
+    border-radius: var(--pm-small);
+  }
+  .p-profiles .profile-head .c-history .entry .title,
+  .c-brief .profile-actions > a,
+  .b-stats_bar a.title {
+    color: var(--pm-link) !important;
+  }
+  .b-stats_bar .title, .b-stats_bar .stat_names .stat_name a {
+    color: var(--pm-text) !important;
+  }
+  .b-stats_bar .bar {
+    background: var(--pm-raised) !important;
+    border-radius: var(--pm-small);
+    overflow: hidden;
+  }
+  .b-stats_bar .bar .first {
+    background: #7798da !important;
+    color: #101216 !important;
+  }
+  .b-stats_bar .bar .second {
+    background: #96c6a7 !important;
+    color: #101216 !important;
+  }
+  .b-stats_bar .bar .third {
+    background: #687381 !important;
+    color: #fff !important;
+  }
+  .b-achievement, .b-achievement .c-image {
+    border-radius: var(--pm-radius);
+  }
+  .p-profiles-show .lifetime .times .time.checked::before {
+    color: var(--pm-green) !important;
+  }
+  .p-profiles-show .lifetime .bar { background-color: var(--pm-raised); }
+  .p-profiles-show .profile-content .activity .bar-container .bar {
+    background-color: var(--pm-accent) !important;
+  }
+
+  /* 07. Списки аниме и манги */
+  .b-table, .p-user_rates-index .list-lines,
+  .p-user_rates-index .list-groups .summary.lines {
+    color: var(--pm-text) !important;
+    border-color: var(--pm-border) !important;
+  }
+  .b-table th, .p-user_rates-index .list-lines th {
+    background-color: var(--pm-panel) !important;
+    color: var(--pm-muted) !important;
+    border-color: var(--pm-border) !important;
+  }
+  .b-table td, .p-user_rates-index .list-lines td,
+  .p-user_rates-index .list-lines tr {
+    border-color: var(--pm-border) !important;
+    color: var(--pm-text);
+    background-color: transparent;
+  }
+  .b-table tbody tr:nth-child(even),
+  .p-user_rates-index .list-lines tbody tr:nth-child(even) {
+    background-color: var(--pm-panel);
+  }
+  .b-table tr:hover,
+  .p-user_rates-index .list-lines .selectable:hover,
+  .p-user_rates-index .list-lines .selectable:hover > td {
+    background-color: var(--pm-hover) !important;
+  }
+  .p-user_rates-index .list-lines tr .name a {
+    color: var(--pm-link) !important;
+  }
+  .p-user_rates-index .list-lines tr .index,
+  .p-user_rates-index .list-lines tr td .rate-text,
+  .p-user_rates-index .l-content .order-control {
+    color: var(--pm-muted) !important;
+  }
+  .p-user_rates-index .list-lines tr td .ongoing { color: var(--pm-green) !important; }
+  .p-user_rates-index .list-lines tr td .anons { color: var(--pm-amber) !important; }
+  .p-user_rates-index .list-lines tr td .rewatches { color: var(--pm-link) !important; }
+
+  /* 08. Управление статусами: различимые оттенки, формат сайта сохранен */
+  .b-add_to_list .trigger, .b-add_to_list .option {
+    background: var(--pm-raised) !important;
+    color: var(--pm-text) !important;
+    border-color: var(--pm-border) !important;
+    transition: background-color var(--pm-ease), color var(--pm-ease);
+  }
+  .b-add_to_list .trigger { border-radius: var(--pm-small); }
+  .b-add_to_list .trigger-arrow { color: var(--pm-muted) !important; }
+  .b-add_to_list.planned .trigger, .b-add_to_list.planned .option,
+  .b-add_to_list.watching .trigger, .b-add_to_list.watching .option,
+  .b-add_to_list.rewatching .trigger, .b-add_to_list.rewatching .option {
+    background: var(--pm-accent-bg) !important;
+    border-color: #405578 !important;
+    color: var(--pm-link-hover) !important;
+  }
+  .b-add_to_list.completed .trigger, .b-add_to_list.completed .option {
+    background: #20342c !important;
+    border-color: #365343 !important;
+    color: var(--pm-green) !important;
+  }
+  .b-add_to_list.on_hold .trigger, .b-add_to_list.on_hold .option {
+    background: #353025 !important;
+    border-color: #544835 !important;
+    color: var(--pm-amber) !important;
+  }
+  .b-add_to_list.dropped .trigger, .b-add_to_list.dropped .option {
+    background: #38282d !important;
+    border-color: #5b3b44 !important;
+    color: var(--pm-red) !important;
+  }
+  .b-add_to_list .trigger:hover, .b-add_to_list .option:hover {
+    filter: brightness(1.15);
+  }
+  .b-add_to_list .expanded-options .remove-trigger .text { color: var(--pm-red) !important; }
+
+  /* 09. Страница тайтла, рейтинг, календарь */
+  .b-db_entry .line .value, .b-rate .text-score { color: var(--pm-text) !important; }
+  .b-rate .score-notice, .b-rate .vote-count { color: var(--pm-muted) !important; }
+  .b-rate .stars.background { color: #48515f !important; }
+  .b-rate .stars.score { color: var(--pm-accent) !important; }
+  .b-rate .stars.hover { color: var(--pm-link-hover) !important; }
+  .b-calendar .calendar-row, .b-calendar .entry,
+  .b-episode-notification, .b-anime_status_tag { border-color: var(--pm-border) !important; }
+  .b-calendar .calendar-row:hover, .b-calendar .entry:hover {
+    background-color: var(--pm-panel) !important;
+  }
+
+  /* 10. Форум, комментарии, цитаты, уведомления */
+  .b-topic, .b-comment, .b-message, .b-review, .b-collection,
+  .b-dialog, .b-brief, .b-topic .inner, .b-comment .inner,
+  .b-message .inner {
+    color: var(--pm-text) !important;
+    border-color: var(--pm-border) !important;
+  }
+  .b-topic .inner, .b-comment .inner, .b-message .inner {
+    background-color: transparent !important;
+  }
+  .b-topic > .inner header .name, .b-comment > .inner header .name {
+    color: var(--pm-link) !important;
+  }
+  .b-topic .body, .b-comment .body, .b-message .body,
+  .b-review .body, .b-db_entry .b-text_with_paragraphs {
+    color: var(--pm-text) !important;
+  }
+  .b-message.is-unread, .b-notification.is-unread {
+    background-color: var(--pm-accent-bg) !important;
+  }
+  .b-quote, .b-quote-v2, blockquote, .b-code {
+    background: var(--pm-panel) !important;
+    color: var(--pm-text) !important;
+    border-color: var(--pm-border) !important;
+    border-left-color: var(--pm-accent) !important;
+    border-radius: var(--pm-small);
+  }
+  .b-spoiler_block > span {
+    background: var(--pm-raised) !important;
+    color: var(--pm-link) !important;
+    border-radius: var(--pm-small);
+  }
+  .b-spoiler_block > div {
+    background: var(--pm-panel) !important;
+    border-left-color: var(--pm-accent) !important;
+    color: var(--pm-text) !important;
+  }
+  .b-shiki_editor, .b-shiki_editor .body,
+  .b-shiki_editor .controls,
+  .b-shiki_editor .editor,
+  .b-shiki_editor .ProseMirror,
+  .b-shiki_editor [contenteditable="true"],
+  .CodeMirror, .CodeMirror-gutters {
+    background-color: var(--pm-panel) !important;
+    border-color: var(--pm-border) !important;
+    color: var(--pm-text) !important;
+  }
+  .CodeMirror-cursor { border-left-color: var(--pm-text) !important; }
+  .CodeMirror-linenumber { color: var(--pm-muted) !important; }
+
+  /* 11. Всплывающие окна */
+  .tooltip, .b-tooltip, .b-popup, .b-modal,
+  .b-dialog .dialog-content, .ac_results,
+  .b-menu-line .submenu, .b-anime-tooltip, .b-manga-tooltip {
+    background-color: var(--pm-raised) !important;
+    border-color: var(--pm-border) !important;
+    color: var(--pm-text) !important;
+    border-radius: var(--pm-radius);
+    box-shadow: var(--pm-shadow);
+  }
+  .tooltip .inner, .b-tooltip .inner, .b-popup .inner {
+    background-color: var(--pm-raised) !important;
+    color: var(--pm-text) !important;
+    border-color: var(--pm-border) !important;
+  }
+  .ac_results li:hover, .ac_results .ac_over {
+    background-color: var(--pm-hover) !important;
+    color: var(--pm-link-hover) !important;
+  }
+  ::selection { background-color: #405578; color: #fff; }
+}
+
+/* Мобильная версия: штатная сетка, чуть меньше округления */
+@media screen and (max-width: 767px) {
+  html, html[data-color-mode] { --pm-radius: 8px; --pm-small: 5px; }
+  .l-page { box-shadow: none !important; }
+}
+
+/* Не включаем анимации, когда пользователь отключил их в системе */
+@media (prefers-reduced-motion: reduce) {
+  .b-catalog_entry .cover img, .b-button, .b-add_to_list .trigger,
+  .b-add_to_list .option, .l-top_menu-v2 .menu-icon,
+  .l-top_menu-v2 .menu-dropdown > span, .b-pagination a,
+  .b-pagination .link, input[type="submit"], button[type="submit"] {
+    transition: none !important;
+  }
+}
