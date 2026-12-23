@@ -1,5 +1,5 @@
 /*
- * PREMIUM MINIMAL — Shikimori / v1.0
+ * PREMIUM MINIMAL — Shikimori / v1.1
  * Установка: Настройки → Внешний вид сайта → CSS.
  * Скопируйте весь файл. Старые стили предварительно сохраните отдельно.
  * Без обоев, градиентов, внешних шрифтов и импортов.
@@ -505,5 +505,76 @@
   .l-top_menu-v2 .menu-dropdown > span, .b-pagination a,
   .b-pagination .link, input[type="submit"], button[type="submit"] {
     transition: none !important;
+  }
+}
+
+/* Premium Minimal 1.1 — главная страница */
+@media all {
+  .p-dashboards-show .v2 .my-list,
+  .p-dashboards-show .c-my_list {
+    background: var(--pm-panel) !important;
+    border-color: var(--pm-border) !important;
+    color: var(--pm-text) !important;
+    border-radius: var(--pm-radius);
+  }
+  .p-dashboards-show .my-list .label,
+  .p-dashboards-show .my-list .label span,
+  .p-dashboards-show .my-list .title,
+  .p-dashboards-show .my-list .status,
+  .p-dashboards-show .my-list .status-counter,
+  .p-dashboards-show .my-list .episodes,
+  .p-dashboards-show .my-list .score {
+    color: var(--pm-text) !important;
+  }
+  .p-dashboards-show .my-list a { color: var(--pm-link) !important; }
+  .p-dashboards-show .my-list time { color: var(--pm-muted) !important; }
+  .p-dashboards-show .fc-tags .tag-link {
+    background: var(--pm-panel) !important;
+    color: var(--pm-link) !important;
+    border-color: var(--pm-border) !important;
+    border-radius: var(--pm-small);
+    transition: background-color var(--pm-ease), color var(--pm-ease);
+  }
+  .p-dashboards-show .fc-tags .tag-link:hover {
+    background: var(--pm-accent-bg) !important;
+    color: var(--pm-link-hover) !important;
+  }
+  .p-dashboards-show .b-news_wall-topic .title {
+    color: var(--pm-text) !important;
+  }
+  .p-dashboards-show .b-news_wall-topic > a:hover .title {
+    color: var(--pm-link-hover) !important;
+  }
+  .p-dashboards-show .b-news_wall-topic .poster {
+    border-radius: var(--pm-radius);
+    overflow: hidden;
+  }
+  .p-dashboards-show .b-news_wall-topic .status-line,
+  .p-dashboards-show .b-news_wall-topic .status-line time,
+  .p-dashboards-show .b-news_wall-topic .status-line .comments,
+  .p-dashboards-show .b-news_wall-topic .status-line .comments::before {
+    color: var(--pm-muted) !important;
+  }
+  .p-dashboards-show .b-news_wall-topic .b-anime_status_tag.other {
+    background: var(--pm-raised) !important;
+    color: var(--pm-muted) !important;
+    border-color: var(--pm-border) !important;
+    border-radius: 4px;
+  }
+  .p-dashboards-show .b-link_button.dark {
+    background: var(--pm-raised) !important;
+    color: var(--pm-link) !important;
+    border-color: var(--pm-border) !important;
+    border-radius: var(--pm-small);
+  }
+  .p-dashboards-show .b-link_button.dark:hover {
+    background: var(--pm-accent-bg) !important;
+    color: var(--pm-link-hover) !important;
+  }
+  .b-feedback .marker-positioner,
+  .b-feedback .marker-text,
+  .b-feedback .marker-text::before {
+    background-color: var(--pm-raised) !important;
+    color: var(--pm-muted) !important;
   }
 }
